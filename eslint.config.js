@@ -30,14 +30,12 @@ module.exports = tseslint.config(
           style: 'kebab-case',
         },
       ],
+      'prettier/prettier': 'error',
     },
   },
   {
     files: ['**/*.html'],
-    extends: [
-      ...angular.configs.templateRecommended,
-      ...angular.configs.templateAccessibility,
-    ],
+    extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
     rules: {},
-  }
+  },
 );

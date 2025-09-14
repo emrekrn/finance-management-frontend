@@ -4,3 +4,7 @@ export enum ACC_TYPE {
   PREMIUM = 'PREMIUM',
   GUEST = 'GUEST',
 }
+
+export enum ROUTES {
+  Home = '',
+}
