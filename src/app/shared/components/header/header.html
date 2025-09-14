@@ -1,0 +1,13 @@
+<p-menubar [model]="navigation">
+  <ng-template #end>
+    <div class="flex items-center gap-2">
+      <p-menu #menu [model]="menuItems" [popup]="true" />
+      <p-button
+        (click)="menu.toggle($event)"
+        [rounded]="true"
+        [outlined]="true"
+        icon="pi pi-user"
+      />
+    </div>
+  </ng-template>
+</p-menubar>

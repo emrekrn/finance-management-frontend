@@ -3,7 +3,7 @@ import { Dialog } from 'primeng/dialog';
 import { Button } from 'primeng/button';
 import { AuthService } from './auth/auth.service';
 import { RouterOutlet } from '@angular/router';
-import { Header } from './components/header/header';
+import { Header } from './shared/components/header/header';
 
 @Component({
   selector: 'app-root',

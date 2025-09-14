@@ -10,7 +10,5 @@ import { AuthService } from '../../auth/auth.service';
 export class HomePage implements OnInit {
   public readonly authService = inject(AuthService);
 
-  ngOnInit(): void {
-    console.log(this.authService.username());
-  }
+  ngOnInit(): void {}
 }

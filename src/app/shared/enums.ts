@@ -6,5 +6,6 @@ export enum ACC_TYPE {
 }
 
 export enum ROUTES {
-  Home = '',
+  Home = 'home',
+  BudgetOverview = 'budget-overview',
 }

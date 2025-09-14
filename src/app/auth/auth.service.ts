@@ -44,7 +44,6 @@ export class AuthService {
       .getAccessToken()
       .pipe(filter(Boolean))
       .subscribe(token => {
-        console.log(token);
         this.user.set(this.extractUserData(jwtDecode(token)));
       });
   }
@@ -54,7 +53,6 @@ export class AuthService {
   }
 
   logout() {
-    console.log('isGuest', this.isGuest());
     if (this.isGuest()) {
       this.user.set(null);
     } else {
