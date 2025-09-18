@@ -4,6 +4,7 @@ import { Button } from 'primeng/button';
 import { AuthService } from './auth/auth.service';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './shared/components/header/header';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
@@ -14,6 +15,7 @@ import { Header } from './shared/components/header/header';
 })
 export class App implements OnInit {
   public readonly authService: AuthService = inject(AuthService);
+  public readonly http: HttpClient = inject(HttpClient);
 
   ngOnInit(): void {
     this.authService.initAuth();

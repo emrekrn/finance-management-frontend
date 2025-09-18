@@ -10,6 +10,7 @@ import { filter } from 'rxjs';
   providedIn: 'root',
 })
 export class AuthService {
+  public readonly accessToken: WritableSignal<string | null> = signal(null);
   private readonly user: WritableSignal<User | null> = signal(null);
 
   public readonly isAuthenticated: Signal<boolean> = computed(() => !!this.user());
@@ -44,6 +45,7 @@ export class AuthService {
       .getAccessToken()
       .pipe(filter(Boolean))
       .subscribe(token => {
+        this.accessToken.set(token);
         this.user.set(this.extractUserData(jwtDecode(token)));
       });
   }
@@ -70,5 +72,6 @@ export class AuthService {
   extractUserData = (token: CognitoToken): User => ({
     username: token['username' as keyof typeof token] as string,
     accTypes: token['cognito:groups'],
+    accessToken: token['token'],
   });
 }

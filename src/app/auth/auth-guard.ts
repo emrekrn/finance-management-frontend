@@ -1,0 +1,14 @@
+import { CanActivateChildFn, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { AuthService } from './auth.service';
+import { ROUTES } from '../shared/enums';
+
+export const authGuard: CanActivateChildFn = (childRoute, state) => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  if (!authService.isAuthenticated()) {
+    router.navigate([ROUTES.Login]);
+  }
+  return authService.isAuthenticated();
+};
