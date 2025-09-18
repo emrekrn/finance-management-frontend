@@ -13,7 +13,7 @@ export class HomePage implements OnInit {
   public readonly http = inject(HttpClient);
 
   ngOnInit(): void {
-    this.http.get('http://localhost:8080/budget').subscribe(res => {
+    this.http.get('/api/budget').subscribe(res => {
       console.log('res', res);
     });
   }
