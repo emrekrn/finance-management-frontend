@@ -148,4 +148,9 @@ packages/*/node_modules/
 *.crt
 *.p12
 
+
+######
+# own
+######
+.generated_openapi
 # End of file
