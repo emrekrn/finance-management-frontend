@@ -152,5 +152,5 @@ packages/*/node_modules/
 ######
 # own
 ######
-.generated_openapi
+generated_openapi
 # End of file
