@@ -14,9 +14,11 @@ export const routes: Routes = [
     path: '',
     canActivateChild: [authGuard],
     children: [
-      { path: ROUTES.Home, component: HomePage },
-      { path: ROUTES.BudgetOverview, component: BudgetOverview },
-      { path: '**', redirectTo: ROUTES.Home },
+      { path: ROUTES.Overview, component: HomePage },
+      { path: ROUTES.Budgets, component: BudgetOverview },
+      { path: ROUTES.Transactions, component: BudgetOverview },
+      { path: ROUTES.Categories, component: BudgetOverview },
+      { path: '**', redirectTo: ROUTES.Overview },
     ],
   },
 ];

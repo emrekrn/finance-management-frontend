@@ -6,7 +6,9 @@ export enum ACC_TYPE {
 }
 
 export enum ROUTES {
-  Home = 'home',
-  BudgetOverview = 'budget-overview',
+  Overview = 'Overview',
+  Budgets = 'budgets',
+  Categories = 'categories',
+  Transactions = 'transactions',
   Login = 'login',
 }
