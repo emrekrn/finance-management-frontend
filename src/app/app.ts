@@ -5,10 +5,11 @@ import { AuthService } from './auth/auth.service';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './shared/components/header/header';
 import { HttpClient } from '@angular/common/http';
+import { Navigation } from './shared/components/navigation/navigation';
 
 @Component({
   selector: 'app-root',
-  imports: [Dialog, Button, RouterOutlet, Header],
+  imports: [Dialog, Button, RouterOutlet, Header, Navigation],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
