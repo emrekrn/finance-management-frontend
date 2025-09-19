@@ -1,1 +1,14 @@
-<p-megamenu [model]="routes" />
+<p-megamenu [model]="routes" [dt]="megaMenuDt">
+  <ng-template #item let-item>
+    <a
+      class="flex-1 cursor-pointer"
+      [routerLink]="item.routerLink"
+      routerLinkActive="active-link"
+      pStyleClass="active-link"
+    >
+      <p class="py-3 text-center text-xl" routerLinkActive="active-link">
+        {{ item.label }}
+      </p>
+    </a>
+  </ng-template>
+</p-megamenu>
