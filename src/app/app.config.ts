@@ -6,13 +6,13 @@ import {
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
 
 import { routes } from './app.routes';
 import { authConfig } from './auth/auth.config';
 import { provideAuth, withAppInitializerAuthCheck } from 'angular-auth-oidc-client';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { AuthInterceptor } from './shared/auth-interceptor';
+import { MyPreset } from '../primeNgPreset';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -33,7 +33,10 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     providePrimeNG({
       theme: {
-        preset: Aura,
+        preset: MyPreset,
+        options: {
+          darkModeSelector: '.my-app-dark',
+        },
       },
     }),
   ],

@@ -43,4 +43,13 @@ export class Header implements OnInit {
       },
     ];
   }
+
+  get isDarkMode() {
+    return document.querySelector('html')?.classList.contains('my-app-dark');
+  }
+
+  toggleDarkMode() {
+    const element = document.querySelector('html');
+    element?.classList.toggle('my-app-dark');
+  }
 }
