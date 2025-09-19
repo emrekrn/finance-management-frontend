@@ -19,12 +19,6 @@ interface Route {
   styleUrl: './navigation.scss',
 })
 export class Navigation {
-  private activatedRoute = inject(ActivatedRoute);
-
-  constructor() {
-    console.log(' route', this.activatedRoute);
-  }
-
   routes: MegaMenuItem[] = [
     { label: 'Overview', routerLink: ROUTES.Overview },
     { label: 'Budgets', routerLink: ROUTES.Budgets },

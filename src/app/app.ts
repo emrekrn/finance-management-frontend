@@ -6,13 +6,16 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './shared/components/header/header';
 import { HttpClient } from '@angular/common/http';
 import { Navigation } from './shared/components/navigation/navigation';
+import { Toast } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-root',
-  imports: [Dialog, Button, RouterOutlet, Header, Navigation],
+  imports: [Dialog, Button, RouterOutlet, Header, Navigation, Toast],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [MessageService],
 })
 export class App implements OnInit {
   public readonly authService: AuthService = inject(AuthService);

@@ -1,1 +1,149 @@
-<p>category-overview works!</p>
+<p-table
+  [value]="categories()"
+  dataKey="id"
+  editMode="row"
+  [editingRowKeys]="editingRowKeys()"
+  [scrollable]="false"
+>
+  <ng-template #caption>
+    <div class="flex items-center justify-end">
+      <p-button
+        icon="pi pi-plus"
+        rounded
+        label="Add Category"
+        (click)="addCategory()"
+        [disabled]="isInCreationMode"
+      />
+    </div>
+  </ng-template>
+  <ng-template #header>
+    <tr>
+      <th style="width: 25rem">Name</th>
+      <th style="width: 15rem">
+        <div class="flex items-center justify-center">Transactions</div>
+      </th>
+      <th style="width: 15rem"><div class="flex items-center justify-center">Color</div></th>
+      <th style="width: 15rem">
+        <div class="flex items-center justify-center">Type</div>
+      </th>
+      <th style="width: 10rem"><div class="flex items-center justify-center">Actions</div></th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-category let-editing="editing" let-ri="rowIndex">
+    <tr [pEditableRow]="category">
+      <td>
+        <p-cellEditor>
+          <ng-template #input>
+            <input pInputText type="text" [(ngModel)]="category.name" />
+          </ng-template>
+          <ng-template #output>
+            <div class="flex items-center gap-3">
+              <div
+                class="h-3 w-3 rounded-sm border border-neutral-300"
+                [style.background-color]="category.color"
+              ></div>
+              {{ category.name }}
+            </div>
+          </ng-template>
+        </p-cellEditor>
+      </td>
+      <td>
+        <div class="flex items-center justify-center">
+          <p-cellEditor>
+            <ng-template #input>
+              <p-tag severity="secondary" [value]="category.transactions || 0" />
+            </ng-template>
+            <ng-template #output>
+              <p-tag severity="secondary" [value]="category.transactions || 0" />
+            </ng-template>
+          </p-cellEditor>
+        </div>
+      </td>
+
+      <td>
+        <div class="flex items-center justify-center">
+          <p-cellEditor>
+            <ng-template #input>
+              <div class="rounded-md border border-gray-300">
+                <p-selectbutton
+                  class="color-picker"
+                  [options]="ColorOptions"
+                  [(ngModel)]="category.color"
+                >
+                  <ng-template #item let-item>
+                    <div class="h-5 w-5 rounded" [style.background-color]="item.value"></div>
+                  </ng-template>
+                </p-selectbutton>
+              </div>
+            </ng-template>
+            <ng-template #output>
+              <div
+                class="h-7 w-7 rounded-sm border border-neutral-500"
+                [style.background-color]="category.color"
+              ></div>
+            </ng-template>
+          </p-cellEditor>
+        </div>
+      </td>
+
+      <td>
+        <div class="flex items-center justify-center">
+          <p-cellEditor>
+            <ng-template #input>
+              <p-select
+                appendTo="body"
+                [options]="TransactionTypeOptions"
+                [(ngModel)]="category.type"
+                placeholder="Select a Type"
+            /></ng-template>
+            <ng-template #output>
+              <p-tag [value]="category.type" [severity]="getSeverity(category.type)" />
+            </ng-template>
+          </p-cellEditor>
+        </div>
+      </td>
+      <td>
+        <div class="flex items-center justify-center gap-2">
+          @if (editing) {
+            <p-button
+              type="button"
+              pSaveEditableRow
+              icon="pi pi-check"
+              (click)="onRowEditSave(category)"
+              text
+              rounded
+              severity="secondary"
+            ></p-button>
+            <p-button
+              type="button"
+              pCancelEditableRow
+              icon="pi pi-times"
+              (click)="onRowEditCancel(category, ri)"
+              text
+              rounded
+              severity="secondary"
+            ></p-button>
+          } @else {
+            <p-button
+              type="button"
+              pInitEditableRow
+              icon="pi pi-pencil"
+              text
+              rounded
+              severity="secondary"
+            ></p-button>
+            <p-button
+              type="button"
+              icon="pi pi-trash"
+              (click)="deleteCategory(category.id)"
+              text
+              rounded
+              severity="danger"
+            ></p-button>
+          }
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+<p-toast />

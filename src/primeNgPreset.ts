@@ -3,6 +3,22 @@ import Aura from '@primeuix/themes/aura';
 
 export const MyPreset = definePreset(Aura, {
   primitive: {
+    /* override primitive shades to use gray / black tones */
+    neutral: {
+      50: '#fafafa',
+      100: '#f5f5f5',
+      200: '#eeeeee',
+      300: '#e0e0e0',
+      400: '#bdbdbd',
+      500: '#9e9e9e',
+      600: '#757575',
+      700: '#616161',
+      800: '#424242',
+      900: '#212121',
+      950: '#121212',
+    },
+    // you can keep other primitive palettes or override more if needed
+
     finTrack: {
       megamenu: {
         borderRadius: '5rem',
@@ -12,47 +28,18 @@ export const MyPreset = definePreset(Aura, {
   },
   semantic: {
     primary: {
-      50: '{zinc.50}',
-      100: '{zinc.100}',
-      200: '{zinc.200}',
-      300: '{zinc.300}',
-      400: '{zinc.400}',
-      500: '{zinc.500}',
-      600: '{zinc.600}',
-      700: '{zinc.700}',
-      800: '{zinc.800}',
-      900: '{zinc.900}',
-      950: '{zinc.950}',
-    },
-    colorScheme: {
-      light: {
-        primary: {
-          color: '{zinc.950}',
-          inverseColor: '#ffffff',
-          hoverColor: '{zinc.900}',
-          activeColor: '{zinc.800}',
-        },
-        highlight: {
-          background: '{zinc.950}',
-          focusBackground: '{zinc.700}',
-          color: '#ffffff',
-          focusColor: '#ffffff',
-        },
-      },
-      dark: {
-        primary: {
-          color: '{zinc.50}',
-          inverseColor: '{zinc.950}',
-          hoverColor: '{zinc.100}',
-          activeColor: '{zinc.200}',
-        },
-        highlight: {
-          background: 'rgba(250, 250, 250, .16)',
-          focusBackground: 'rgba(250, 250, 250, .24)',
-          color: 'rgba(255,255,255,.87)',
-          focusColor: 'rgba(255,255,255,.87)',
-        },
-      },
+      /* use dark tones from primitives (e.g. neutral) */
+      50: '{neutral.50}',
+      100: '{neutral.100}',
+      200: '{neutral.200}',
+      300: '{neutral.300}',
+      400: '{neutral.400}',
+      500: '{neutral.500}',
+      600: '{neutral.600}',
+      700: '{neutral.700}',
+      800: '{neutral.800}',
+      900: '{neutral.900}',
+      950: '{neutral.950}',
     },
   },
   components: {
@@ -70,6 +57,28 @@ export const MyPreset = definePreset(Aura, {
               & > .p-megamenu-item-content {
                 border-radius: var(--p-fin-track-megamenu-border-radius);
               }
+            }
+          }
+        }
+      `,
+    },
+
+    table: {
+      css: () => `
+        p-table {
+          .p-datatable-table-container {
+            overflow: visible;
+          }
+        }
+      `,
+    },
+
+    selectbutton: {
+      css: () => `
+        p-selectbutton.color-picker {
+          p-togglebutton {
+            .p-togglebutton-content {
+              padding: .25rem .25rem;
             }
           }
         }

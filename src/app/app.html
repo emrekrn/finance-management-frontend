@@ -3,7 +3,7 @@
   <app-navigation />
 
   @if (authService.isAuthenticated()) {
-    <router-outlet />
+    <div class="mt-10"><router-outlet /></div>
   } @else {
     <p-dialog
       [modal]="true"
