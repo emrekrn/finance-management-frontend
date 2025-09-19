@@ -32,14 +32,6 @@ export class AuthService {
 
   private readonly oidcSecurityService: OidcSecurityService = inject(OidcSecurityService);
 
-  public initAuth(): void {
-    this.oidcSecurityService.checkAuth().subscribe((loginResponse: LoginResponse) => {
-      if (loginResponse) {
-        this.loadUser();
-      }
-    });
-  }
-
   loadUser() {
     this.oidcSecurityService
       .getAccessToken()

@@ -18,7 +18,7 @@ export class App implements OnInit {
   public readonly http: HttpClient = inject(HttpClient);
 
   ngOnInit(): void {
-    this.authService.initAuth();
+    this.authService.loadUser();
   }
 
   login(): void {

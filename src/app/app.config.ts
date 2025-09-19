@@ -10,15 +10,14 @@ import Aura from '@primeuix/themes/aura';
 
 import { routes } from './app.routes';
 import { authConfig } from './auth/auth.config';
-import { provideAuth } from 'angular-auth-oidc-client';
+import { provideAuth, withAppInitializerAuthCheck } from 'angular-auth-oidc-client';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { AuthInterceptor } from './shared/auth-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     // Auth
-
-    provideAuth(authConfig),
+    provideAuth(authConfig, withAppInitializerAuthCheck()),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
