@@ -15,25 +15,12 @@ import { AuthService } from '../../../auth/auth.service';
   styleUrl: './header.scss',
 })
 export class Header implements OnInit {
-  private readonly router = inject(Router);
   private readonly authService: AuthService = inject(AuthService);
 
-  navigation: MenuItem[] | undefined;
-  menuItems: MenuItem[] | undefined;
+  userMenu: MenuItem[] | undefined;
 
   ngOnInit() {
-    this.navigation = [
-      {
-        label: 'Home',
-        routerLink: ROUTES.Home,
-      },
-      {
-        label: 'Budget Overview',
-        routerLink: ROUTES.BudgetOverview,
-      },
-    ];
-
-    this.menuItems = [
+    this.userMenu = [
       {
         label: 'Logout',
         command: (event: MenuItemCommandEvent) => {
