@@ -5,7 +5,7 @@ import { Select } from 'primeng/select';
 import { Tag } from 'primeng/tag';
 import { Button } from 'primeng/button';
 import {
-  Category,
+  CategoryDto,
   CategoryService,
   CreateCategoryReq,
   TransactionType,
@@ -29,7 +29,7 @@ export class CategoryOverview implements OnInit {
   public readonly categoryService: CategoryService = inject(CategoryService);
   public readonly messageService: MessageService = inject(MessageService);
 
-  public readonly categories: WritableSignal<Category[]> = signal([]);
+  public readonly categories: WritableSignal<CategoryDto[]> = signal([]);
   public readonly editingRowKeys: WritableSignal<{ [s: number]: boolean }> = signal({});
 
   ngOnInit() {
@@ -42,7 +42,7 @@ export class CategoryOverview implements OnInit {
     });
   }
 
-  createCategory(category: Category) {
+  createCategory(category: CategoryDto) {
     const createCategoryReq: CreateCategoryReq = {
       name: category.name,
       type: category.type,
@@ -57,7 +57,7 @@ export class CategoryOverview implements OnInit {
       .subscribe();
   }
 
-  updateCategory(category: Category) {
+  updateCategory(category: CategoryDto) {
     const updateCategoryReq: UpdateCategoryReq = {
       id: category.id,
       name: category.name,
@@ -76,7 +76,7 @@ export class CategoryOverview implements OnInit {
 
   deleteCategory(id: number) {
     this.categoryService
-      .deleteCategory({ id })
+      .deleteCategory({ deleteResourceReq: { id } })
       .pipe(tap(() => this.removeCategoryById(id)))
       .subscribe();
   }
@@ -85,7 +85,7 @@ export class CategoryOverview implements OnInit {
     this.categories.update(prev => prev.filter(category => category.id != categoryId));
   }
 
-  onRowEditSave(category: Category) {
+  onRowEditSave(category: CategoryDto) {
     const isCreate: boolean = !category.id;
 
     if (isCreate) {
@@ -101,7 +101,7 @@ export class CategoryOverview implements OnInit {
     });
   }
 
-  onRowEditCancel(category: Category, index: number) {
+  onRowEditCancel(category: CategoryDto, index: number) {
     if (!category.id) {
       this.categories.update(prev => prev.filter(c => c.id != category.id));
     }
@@ -119,7 +119,7 @@ export class CategoryOverview implements OnInit {
   }
 
   addCategory() {
-    const newCategory: Category = {
+    const newCategory: CategoryDto = {
       id: null,
       name: '',
       type: TransactionType.INCOME,

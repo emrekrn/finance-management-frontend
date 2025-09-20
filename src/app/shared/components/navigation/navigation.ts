@@ -1,10 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { SelectButton } from 'primeng/selectbutton';
 import { FormsModule } from '@angular/forms';
 import { ROUTES } from '../../enums';
 import { MegaMenu } from 'primeng/megamenu';
 import { MegaMenuItem } from 'primeng/api';
-import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { StyleClass } from 'primeng/styleclass';
 
 interface Route {
@@ -14,7 +13,7 @@ interface Route {
 
 @Component({
   selector: 'app-navigation',
-  imports: [SelectButton, FormsModule, MegaMenu, RouterLink, RouterLinkActive, StyleClass],
+  imports: [FormsModule, MegaMenu, RouterLink, RouterLinkActive, StyleClass],
   templateUrl: './navigation.html',
   styleUrl: './navigation.scss',
 })

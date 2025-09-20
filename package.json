@@ -6,7 +6,7 @@
     "dev": "generate:openapi && ng serve --proxy-config config/proxy/dev-proxy.conf.json",
     "start": "ng serve --proxy-config config/proxy/dev-proxy.conf.json",
     "build": "ng build",
-    "generate:openapi": "npx @openapitools/openapi-generator-cli generate -i ../scripts/openapi.yaml -g typescript-angular -o generated_openapi --additional-properties fileNaming=kebab-case,withInterfaces=true,modelPropertyNaming=original,enumPropertyNaming=original,useSingleRequestParameter=true,providedInRoot=true",
+    "generate:openapi": "npx @openapitools/openapi-generator-cli generate -i ../scripts/openapi.yaml -g typescript-angular -o generated_openapi --additional-properties ngVersion=20,fileNaming=kebab-case,withInterfaces=true,modelPropertyNaming=original,enumPropertyNaming=original,useSingleRequestParameter=true,providedInRoot=true,ngVersion=20.3.0,queryParamObjectFormat=json,supportsES6=true,tsVersion=7.8.2",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",

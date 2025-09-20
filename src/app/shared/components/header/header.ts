@@ -1,16 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { MenuItem, MenuItemCommandEvent } from 'primeng/api';
-import { Menubar } from 'primeng/menubar';
-import { Avatar } from 'primeng/avatar';
-import { Router } from '@angular/router';
-import { ROUTES } from '../../enums';
 import { Menu } from 'primeng/menu';
 import { Button } from 'primeng/button';
 import { AuthService } from '../../../auth/auth.service';
 
 @Component({
   selector: 'app-header',
-  imports: [Menubar, Avatar, Menu, Button],
+  imports: [Menu, Button],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
